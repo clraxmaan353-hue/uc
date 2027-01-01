@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BARIILA UC | PUBG UC STORE</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#080018;
+color:white;
+overflow-x:hidden;
+}
+
+/* BACKGROUND */
+
+body::before{
+content:"";
+position:fixed;
+width:500px;
+height:500px;
+background:#7700ff;
+filter:blur(180px);
+top:-150px;
+left:-150px;
+opacity:.35;
+z-index:-1;
+}
+
+body::after{
+content:"";
+position:fixed;
+width:400px;
+height:400px;
+background:#00d9ff;
+filter:blur(170px);
+bottom:-150px;
+right:-100px;
+opacity:.3;
+z-index:-1;
+}
+
+/* NAVBAR */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:22px 8%;
+background:rgba(10,0,30,.8);
+border-bottom:1px solid #5e00ff;
+}
+
+.logo{
+font-size:27px;
+font-weight:bold;
+color:#00eaff;
+text-shadow:0 0 15px #00eaff;
+}
+
+nav span{
+color:#ff00e6;
+}
+
+/* HERO */
+
+.hero{
+text-align:center;
+padding:75px 15px 50px;
+animation:fade .9s ease;
+}
+
+.hero h1{
+font-size:48px;
+color:#00eaff;
+text-shadow:0 0 25px #00eaff;
+margin-bottom:15px;
+}
+
+.hero p{
+color:#ccc;
+font-size:16px;
+line-height:1.7;
+}
+
+.hero h2{
+margin-top:25px;
+color:#ffe600;
+font-size:20px;
+}
+
+/* ANIMATION */
+
+@keyframes fade{
+from{opacity:0;transform:translateY(30px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes glow{
+0%,100%{box-shadow:0 0 10px #7000ff}
+50%{box-shadow:0 0 30px #00eaff}
+}
+
+@keyframes float{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-10px)}
+}
+
+/* PACKAGES */
+
+.section-title{
+text-align:center;
+font-size:29px;
+color:#ffe600;
+margin:40px 0;
+text-shadow:0 0 15px orange;
+}
+
+.packages{
+max-width:1100px;
+margin:auto;
+padding:20px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+}
+
+.card{
+background:linear-gradient(145deg,#1b0640,#100027);
+border:1px solid #8500ff;
+border-radius:20px;
+padding:30px 15px;
+text-align:center;
+transition:.4s;
+animation:fade 1s ease;
+}
+
+.card:hover{
+transform:translateY(-12px);
+border-color:#00eaff;
+box-shadow:0 0 30px #7000ff;
+}
+
+.card h3{
+color:white;
+font-size:19px;
+}
+
+.uc{
+font-size:39px;
+font-weight:bold;
+color:#00eaff;
+margin:22px 0;
+text-shadow:0 0 15px #00eaff;
+}
+
+.price{
+font-size:27px;
+color:#ffe600;
+font-weight:bold;
+}
+
+/* ORDER FORM */
+
+.order-box{
+max-width:570px;
+margin:60px auto;
+padding:35px 25px;
+background:linear-gradient(145deg,#190039,#080018);
+border:2px solid #8500ff;
+border-radius:25px;
+animation:glow 4s infinite;
+}
+
+.order-box h2{
+text-align:center;
+color:#00eaff;
+font-size:27px;
+margin-bottom:30px;
+}
+
+label{
+display:block;
+margin:20px 0 10px;
+color:#ffe600;
+font-weight:bold;
+}
+
+input,select{
+width:100%;
+padding:16px;
+border-radius:12px;
+border:1px solid #00eaff;
+background:#10002b;
+color:white;
+font-size:16px;
+outline:none;
+}
+
+input:focus,select:focus{
+box-shadow:0 0 15px #00eaff;
+}
+
+.total{
+margin-top:25px;
+padding:20px;
+background:#10002b;
+border:1px solid #00eaff;
+border-radius:15px;
+text-align:center;
+}
+
+.total p{
+color:#ccc;
+margin-bottom:10px;
+}
+
+.total h2{
+color:#ffe600;
+margin:0;
+font-size:32px;
+}
+
+/* BUTTON */
+
+.order-btn{
+width:100%;
+padding:17px;
+margin-top:25px;
+border:none;
+border-radius:40px;
+background:linear-gradient(90deg,#00c6ff,#7900ff,#ff00d4);
+color:white;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+
+.order-btn:hover{
+transform:scale(1.04);
+box-shadow:0 0 25px #ff00d4;
+}
+
+/* PAYMENT */
+
+.payment{
+max-width:700px;
+margin:30px auto 60px;
+padding:20px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.pay-card{
+background:#170032;
+border:1px solid #00eaff;
+border-radius:18px;
+padding:25px;
+text-align:center;
+}
+
+.pay-card h3{
+color:#ffe600;
+margin-bottom:15px;
+}
+
+.pay-card h2{
+color:#00eaff;
+margin-bottom:15px;
+}
+
+.pay-card button{
+background:#6500d9;
+border:none;
+color:white;
+padding:10px 20px;
+border-radius:20px;
+cursor:pointer;
+}
+
+/* FOOTER */
+
+footer{
+text-align:center;
+padding:35px 15px;
+background:#100021;
+border-top:1px solid #6900ff;
+}
+
+footer h2{
+color:#00eaff;
+margin-bottom:12px;
+}
+
+footer p{
+color:#aaa;
+font-size:13px;
+}
+
+@media(max-width:600px){
+
+.hero h1{
+font-size:35px;
+}
+
+.logo{
+font-size:21px;
+}
+
+.order-box{
+margin:40px 15px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+
+<div class="logo">
+BARIILA <span>UC</span>
+</div>
+
+<div>💎 UC STORE</div>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+<h1>🔥 BARIILA UC 🔥</h1>
+
+<p>
+WELCOME TO BARIILA UC MARKET
+<br>
+FAST • SAFE • RELIABLE
+<br>
+PUBG MOBILE UC STORE
+</p>
+
+<h2>💎 GET YOUR UC TODAY 💎</h2>
+
+</section>
+
+
+<!-- UC PACKAGES -->
+
+<h2 class="section-title">💎 UC PACKAGES</h2>
+
+<div class="packages">
+
+<div class="card">
+<h3>STARTER PACKAGE</h3>
+<div class="uc">60 UC</div>
+<div class="price">$1.00</div>
+</div>
+
+<div class="card">
+<h3>POPULAR PACKAGE</h3>
+<div class="uc">325 UC</div>
+<div class="price">$5.00</div>
+</div>
+
+<div class="card">
+<h3>SUPER PACKAGE</h3>
+<div class="uc">720 UC</div>
+<div class="price">$10.50</div>
+</div>
+
+<div class="card">
+<h3>ULTIMATE PACKAGE</h3>
+<div class="uc">1800 UC</div>
+<div class="price">$24.75</div>
+</div>
+
+</div>
+
+
+<!-- ORDER SYSTEM -->
+
+<div class="order-box">
+
+<h2>🛒 PLACE YOUR ORDER</h2>
+
+<form id="orderForm">
+
+<label>🎮 PUBG PLAYER ID</label>
+
+<input
+type="text"
+id="playerID"
+placeholder="Enter Your PUBG Player ID"
+required
+inputmode="numeric"
+>
+
+<label>💎 SELECT UC PACKAGE</label>
+
+<select id="package" required>
+
+<option value="">Choose Your UC</option>
+
+<option value="60" data-price="1">60 UC - $1.00</option>
+
+<option value="325" data-price="5">325 UC - $5.00</option>
+
+<option value="720" data-price="10.50">720 UC - $10.50</option>
+
+<option value="1800" data-price="24.75">1800 UC - $24.75</option>
+
+</select>
+
+
+<div class="total">
+
+<p>YOUR TOTAL PRICE</p>
+
+<h2 id="price">$0.00</h2>
+
+</div>
+
+
+<label>💳 PAYMENT METHOD</label>
+
+<select id="payment" required>
+
+<option value="">Choose Payment Method</option>
+
+<option value="Hormuud - 0613520237">
+Hormuud - 0613520237
+</option>
+
+</select>
+
+
+<button type="submit" class="order-btn">
+
+📲 SEND ORDER TO WHATSAPP
+
+</button>
+
+</form>
+
+</div>
+
+
+<!-- PAYMENT INFORMATION -->
+
+<h2 class="section-title">💳 PAYMENT METHODS</h2>
+
+<div class="payment">
+
+<div class="pay-card">
+
+<h3>🟢 HORMUUD</h3>
+
+<h2>0613520237</h2>
+
+<button onclick="copyNumber('0613520237')">
+COPY NUMBER
+</button>
+
+</div>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<h2>🔥 BARIILA UC 🔥</h2>
+
+<p>THANK YOU FOR CHOOSING BARIILA UC MARKET</p>
+
+<br>
+
+<p>© 2027 BARIILA UC. ALL RIGHTS RESERVED.</p>
+
+</footer>
+
+
+<script>
+
+// AUTOMATIC PRICE UPDATE
+
+const packageSelect = document.getElementById("package");
+
+const priceDisplay = document.getElementById("price");
+
+packageSelect.addEventListener("change",function(){
+
+let selected = this.options[this.selectedIndex];
+
+let price = selected.dataset.price;
+
+priceDisplay.textContent = price
+? "$" + Number(price).toFixed(2)
+: "$0.00";
+
+});
+
+
+// WHATSAPP ORDER SYSTEM
+
+document.getElementById("orderForm").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let playerID = document.getElementById("playerID").value.trim();
+
+let selected = packageSelect.options[packageSelect.selectedIndex];
+
+let uc = selected.value;
+
+let price = selected.dataset.price;
+
+let payment = document.getElementById("payment").value;
+
+
+// VALIDATION
+
+if(!/^\d+$/.test(playerID)){
+
+alert("Please enter a valid PUBG Player ID!");
+
+return;
+
+}
+
+if(!uc || !price || !payment){
+
+alert("Please complete all order information!");
+
+return;
+
+}
+
+
+// ORDER MESSAGE
+
+let message =
+
+"🔥 BARIILA UC MARKET - NEW ORDER 🔥\n\n" +
+
+"🎮 PUBG PLAYER ID: " + playerID + "\n" +
+
+"💎 UC PACKAGE: " + uc + " UC\n" +
+
+"💵 PRICE: $" + Number(price).toFixed(2) + "\n" +
+
+"💳 PAYMENT: " + payment + "\n\n" +
+
+"Hello BARIILA UC! I want to order this package. Please confirm my order.\n\n" +
+
+"THANK YOU!";
+
+
+/* HORMUUD WHATSAPP NUMBER */
+
+let whatsappNumber = "252613520237";
+
+
+// OPEN WHATSAPP
+
+let whatsappURL =
+
+"https://wa.me/" + whatsappNumber +
+
+"?text=" + encodeURIComponent(message);
+
+window.open(whatsappURL,"_blank");
+
+});
+
+
+// COPY PAYMENT NUMBER
+
+function copyNumber(number){
+
+if(navigator.clipboard){
+
+navigator.clipboard.writeText(number)
+.then(function(){
+
+alert("Payment number copied successfully!");
+
+});
+
+}else{
+
+alert("Hormuud: " + number);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
